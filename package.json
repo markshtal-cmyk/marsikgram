@@ -1,0 +1,80 @@
+{
+  "name": "marsikgram",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MarsikGram Cat Edition 2 — private synced chat, AES-GCM encryption at rest, SQLite WAL, Electron",
+  "main": "electron/main.cjs",
+  "author": "MarsikGram",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c cyan,magenta \"node server/index.cjs\" \"vite --host 127.0.0.1\"",
+    "start": "node server/index.cjs",
+    "build:web": "vite build",
+    "desktop": "npm run build:web && npm run rebuild:electron && electron .",
+    "build:exe": "npm run build:web && electron-builder --win portable --x64",
+    "build:installer": "npm run build:web && electron-builder --win nsis --x64",
+    "test": "node --test server/*.test.cjs",
+    "rebuild:electron": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide-react": "^0.468.0",
+    "multer": "^2.0.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "dotenv": "^16.6.1",
+    "better-sqlite3": "^12.4.1",
+    "drizzle-orm": "^0.44.0",
+    "bcryptjs": "^3.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "helmet": "^8.1.0",
+    "express-rate-limit": "^8.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.0",
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^7.1.0"
+  },
+  "build": {
+    "appId": "com.marsikgram.cat",
+    "productName": "MarsikGram",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "web/dist/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "MarsikGram.exe"
+    },
+    "nsis": {
+      "artifactName": "MarsikGram-Setup-${version}.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "npmRebuild": true
+  }
+}

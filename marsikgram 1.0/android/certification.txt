@@ -1,0 +1,24 @@
+---------------------------------------------------
+Here are the ownership and the certification details
+of the marsikgram 1.0
+---------------------------------------------------
+
+app_name - 						marsikgram
+app_alias - 					marsikgram
+app_author_name - 				My Company
+app_author_organizational - 	My Company
+app_author_organization - 		My Company
+app_author_locality - 			My Company
+app_author_state - 				Kyiv
+app_author_country - 			Ukraine
+app_password - 					bPTj95OKIh1Z
+app_versionName - 				versionName "1.0"
+app_versionCode - 				100
+
+---------------------------------------------------
+The certification was created by WebIntoApp.com at
+the Saturday 14th of November 2026 02:44:25 PM
+
+https://webintoapp.com
+---------------------------------------------------
+
