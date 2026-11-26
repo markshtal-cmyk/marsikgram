@@ -42,11 +42,11 @@ if(true){const response=await fetch('https://api.groq.com/openai/v1/chat/complet
 
   }
   // Fixed loopback address avoids forwarding private conversations to a public API.
-  const response=await fetch('http://127.0.0.1:11434/api/chat',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:process.env.OLLAMA_MODEL||'llama3.2:3b',stream:false,messages:[{role:'system',content:'Ты Marsik AI — аккуратный помощник. Отвечай на языке пользователя, переводи текст и генерируй идеи, не выдумывай факты и не поддерживай опасные действия.'},{role:'user',content:input}]})});
+  const response=await fetch('http://0.0.0.0:11434/api/chat',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:process.env.OLLAMA_MODEL||'llama3.2:3b',stream:false,messages:[{role:'system',content:'Ты Marsik AI — аккуратный помощник. Отвечай на языке пользователя, переводи текст и генерируй идеи, не выдумывай факты и не поддерживай опасные действия.'},{role:'user',content:input}]})});
   if(!response.ok)throw Error('Ollama HTTP '+response.status);const data=await response.json();return String(data.message?.content||demoReply(input)).slice(0,4000);
  }catch(e){if(e.name!=='AbortError')console.warn('AI:',e.message);return demoReply(input)}finally{clearTimeout(timer)}
 }
-async function startServer({port=Number(process.env.PORT||4177),dataDir=process.env.DATA_DIR?path.resolve(process.env.DATA_DIR):path.resolve(__dirname,'../data'),host='127.0.0.1'}={}){
+async function startServer({port=Number(process.env.PORT||4177),dataDir=process.env.DATA_DIR?path.resolve(process.env.DATA_DIR):path.resolve(__dirname,'../data'),host='0.0.0.0'}={}){
  const store=await createStore(dataDir);
  const {one,query,exec,transaction,member,publicUser,listChats,getMessage,makeUser,verifyPassword,hashPassword,tokenHash,encryptText,decryptText,encrypt,decryptBytes,blind,indexTerms,jwtKey}=store;
  const uploadsDir=path.join(dataDir,'uploads');fs.mkdirSync(uploadsDir,{recursive:true});
